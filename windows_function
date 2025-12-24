@@ -1,0 +1,9 @@
+SELECT gender,max(height)  FROM patients group by gender;
+it will give only specific row but if we want to show all data then we have to use windows function
+
+over(): it is type of window in table if it is empty then it apply on whole table
+    query1 : select p.*,max(height) over() max_height from patients p;
+    sol: name,height,gender,max_height---> whole table with one extra column name 
+
+    query2: select p.*,max(height) over(partition by gender) max_height from patients p;
+    soln2: name,height,gender,max_heigh --> it will give one one window for each like first all fen=male the all males data and max height with respect to gender 
